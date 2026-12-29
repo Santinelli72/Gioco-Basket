@@ -1,0 +1,384 @@
+<!DOCTYPE html><html lang="it"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lavagnetta Coach — ATO &amp; Regolamento FIBA</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FFB690',
+        'on-primary': '#552100',
+        'primary-container': '#F97316',
+        'on-primary-container': '#1F0900',
+        'secondary': '#FFB95F',
+        'on-secondary': '#472A00',
+        'secondary-container': '#EE9800',
+        'on-secondary-container': '#241400',
+        'tertiary': '#93CCFF',
+        'on-tertiary': '#003351',
+        'tertiary-container': '#00A2F4',
+        'on-tertiary-container': '#001E30',
+        'success': '#4ADE80',
+        'on-success': '#052E16',
+        'success-container': '#166534',
+        'on-success-container': '#DCFCE7',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#0B1326',
+        'on-background': '#DAE2FD',
+        'surface': '#0F172A',
+        'surface-dim': '#060E20',
+        'surface-bright': '#31394D',
+        'surface-container-lowest': '#060E20',
+        'surface-container-low': '#131B2E',
+        'surface-container': '#171F33',
+        'surface-container-high': '#222A3D',
+        'surface-container-highest': '#2D3449',
+        'on-surface': '#F1F5F9',
+        'on-surface-variant': '#CBD5E1',
+        'outline': '#64748B',
+        'outline-variant': '#334155',
+        'parquet': '#C68642',
+        'parquet-dark': '#9C622B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Wix Madefor Display"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-lg': ['24px', { lineHeight: '28px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'mono-md': ['16px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '240ms',
+        'play-step': '650ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'play-step': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'play-step': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+  
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div id="app" class="min-h-[884px]" data-stitch-vh="min-h-[884px]===min-h-screen"></div>
+<script>(function(){const e=document.createElement("link").relList;if(e&&e.supports&&e.supports("modulepreload"))return;for(const i of document.querySelectorAll('link[rel="modulepreload"]'))o(i);new MutationObserver(i=>{for(const a of i)if(a.type==="childList")for(const n of a.addedNodes)n.tagName==="LINK"&&n.rel==="modulepreload"&&o(n)}).observe(document,{childList:!0,subtree:!0});function t(i){const a={};return i.integrity&&(a.integrity=i.integrity),i.referrerPolicy&&(a.referrerPolicy=i.referrerPolicy),i.crossOrigin==="use-credentials"?a.credentials="include":i.crossOrigin==="anonymous"?a.credentials="omit":a.credentials="same-origin",a}function o(i){if(i.ep)return;i.ep=!0;const a=t(i);fetch(i.href,a)}})();const E=[{id:"ato-01",tipo:"ATO",titolo:"Ultimo tiro contro Switch",difficolta:"Pro",difesa:"Switch sistematico",sottoTitolo:'Sotto di 2 a 4.2" dalla fine. La difesa cambia su ogni blocco.',contestoGara:{punteggioCasa:78,punteggioOspiti:80,cronometroGara:"0:04.2",cronometro24s:"4.2",falliCasa:3,falliOspiti:4,periodo:"Q4",possesso:"CASA"},posizioniIniziali:{palla:{x:50,y:66,portatoreId:"A1"},attaccanti:[{id:"A1",ruolo:"PG",numero:4,x:50,y:66},{id:"A2",ruolo:"SG",numero:11,x:84,y:22},{id:"A3",ruolo:"SF",numero:7,x:16,y:28},{id:"A4",ruolo:"PF",numero:15,x:34,y:42},{id:"A5",ruolo:"C",numero:21,x:64,y:38}],difensori:[{id:"D1",numero:4,x:50,y:58},{id:"D2",numero:11,x:78,y:24},{id:"D3",numero:7,x:22,y:30},{id:"D4",numero:15,x:38,y:36},{id:"D5",numero:21,x:60,y:32}]},tracciatiTattici:[{id:"t1",tipo:"blocco",da:{x:34,y:42},a:{x:22,y:32},label:"Blocco cieco"},{id:"t2",tipo:"taglio",da:{x:16,y:28},a:{x:46,y:16},label:"Backdoor"},{id:"t3",tipo:"palleggio",da:{x:50,y:66},a:{x:36,y:54},label:"Palleggio"},{id:"t4",tipo:"passaggio",da:{x:36,y:54},a:{x:46,y:16},label:"Scarico"}],opzioniOAzioni:{modalita:"sequenza",passiRichiesti:2,scelte:[{id:"blocco-cieco",titolo:"Blocco cieco lato debole",descrizione:"Il 4 blocca alle spalle del difensore di A3."},{id:"taglio-backdoor",titolo:"Taglio backdoor al ferro",descrizione:"A3 attacca il fondo sfruttando il cambio ritardato."},{id:"isolamento-punta",titolo:"Isolamento statico in punta",descrizione:"Tutti fermi agli angoli per 1vs1 frontale."},{id:"pick-roll-centrale",titolo:"Pick & Roll centrale lento",descrizione:"Chiedi il blocco alto frontale a 4 secondi dalla fine."}]},soluzioneCorretta:["blocco-cieco","taglio-backdoor"],sequenzaAnimazione:{positiva:[{durationMs:700,descrizione:"A4 porta il blocco cieco su D3 mentre A1 palleggia verso il gomito sinistro.",giocatori:{A1:{x:36,y:54},A4:{x:24,y:33},D1:{x:40,y:49},D4:{x:30,y:35}},palla:{x:36,y:54}},{durationMs:750,descrizione:"A3 brucia lo switch con un taglio backdoor fulmineo verso il ferro!",giocatori:{A3:{x:46,y:16},D3:{x:26,y:30},D5:{x:56,y:24}},palla:{x:36,y:54}},{durationMs:650,descrizione:"Passaggio teso di A1 e appoggio al tabellone sulla sirena! Canestro valido!",giocatori:{A3:{x:49,y:14}},palla:{x:50,y:11.2},tiroFinale:!0}],negativa:[{durationMs:700,descrizione:"La difesa cambia comodamente e chiude l’area: A1 resta intrappolato.",giocatori:{A1:{x:46,y:58},D1:{x:48,y:52},D4:{x:42,y:53}},palla:{x:46,y:58}},{durationMs:700,descrizione:"Raddoppio immediato e tiro forzato allo scadere: palla persa!",giocatori:{D5:{x:54,y:44}},palla:{x:58,y:35},tiroFinale:!1}]},spiegazioneTecnica:"Contro una difesa che cambia sistematicamente (Switch), l’isolamento frontale regala il tempo al difensore. Il blocco cieco sul lato debole seguito dal taglio backdoor punisce l’anticipo e crea un appoggio ad alta percentuale."},{id:"ato-02",tipo:"ATO",titolo:"Sovraccarico contro Zona 2-3",difficolta:"Base",difesa:"Zona 2-3",sottoTitolo:"Rimessa dal fondo sotto di 1. Servono 3 punti puliti o un tiro aperto.",contestoGara:{punteggioCasa:84,punteggioOspiti:85,cronometroGara:"0:06.5",cronometro24s:"6.5",falliCasa:2,falliOspiti:3,periodo:"Q4",possesso:"CASA"},posizioniIniziali:{palla:{x:32,y:6,portatoreId:"A1"},attaccanti:[{id:"A1",ruolo:"PG",numero:4,x:32,y:6},{id:"A2",ruolo:"SG",numero:11,x:86,y:18},{id:"A3",ruolo:"SF",numero:7,x:58,y:44},{id:"A4",ruolo:"PF",numero:15,x:18,y:44},{id:"A5",ruolo:"C",numero:21,x:64,y:20}],difensori:[{id:"D1",numero:4,x:38,y:42},{id:"D2",numero:11,x:62,y:42},{id:"D3",numero:7,x:26,y:20},{id:"D4",numero:15,x:50,y:18},{id:"D5",numero:21,x:74,y:20}]},tracciatiTattici:[{id:"t1",tipo:"blocco",da:{x:64,y:20},a:{x:74,y:20},label:"Pin-in"},{id:"t2",tipo:"passaggio",da:{x:32,y:6},a:{x:86,y:18},label:"Skip corner"}],opzioniOAzioni:{modalita:"sequenza",passiRichiesti:2,scelte:[{id:"blocco-basso-zona",titolo:"Blocco sul difensore basso (D5)",descrizione:"A5 fissa il lungo laterale della 2-3."},{id:"scarico-angolo",titolo:"Scarico rapido in angolo",descrizione:"A2 riceve completamente libero da 3 punti."},{id:"entrata-centrale",titolo:"Penetrazione nel cuore della zona",descrizione:"Attacco frontale contro 3 difensori nel pitturato."},{id:"tiro-punta",titolo:"Tiro contestato dalla punta",descrizione:"Ricezione alta con D1 e D2 in chiusura."}]},soluzioneCorretta:["blocco-basso-zona","scarico-angolo"],sequenzaAnimazione:{positiva:[{durationMs:700,descrizione:"A5 sigilla D5 (ala bassa della 2-3) impedendogli di uscire verso l’angolo.",giocatori:{A5:{x:70,y:20},D5:{x:68,y:22},A3:{x:50,y:34}},palla:{x:32,y:6}},{durationMs:750,descrizione:"A1 serve il passaggio skip teso verso A2 in angolo destro!",giocatori:{A2:{x:90,y:16}},palla:{x:90,y:16}},{durationMs:650,descrizione:"Tripla piedi per terra di A2 senza contestazione: solo rete!",giocatori:{},palla:{x:50,y:11.2},tiroFinale:!0}],negativa:[{durationMs:700,descrizione:"La zona 2-3 collassa sul centro chiudendo ogni linea di passaggio.",giocatori:{D1:{x:44,y:36},D2:{x:56,y:36},D4:{x:50,y:24}},palla:{x:48,y:38}},{durationMs:650,descrizione:"Palla recuperata dalla difesa nel traffico. Timeout sprecato!",giocatori:{},palla:{x:50,y:24},tiroFinale:!1}]},spiegazioneTecnica:"La zona 2-3 soffre i blocchi sui propri giocatori di riferimento: fissare il difensore basso (pin-in) impedisce il close-out verso l’angolo, regalando una tripla ad altissima percentuale."},{id:"ato-03",tipo:"ATO",titolo:"Battere la Box-and-One",difficolta:"Eurolega",difesa:"Box-and-One",sottoTitolo:"Parità all’overtime. Il tuo miglior tiratore (A2) è marcato a uomo ovunque.",contestoGara:{punteggioCasa:91,punteggioOspiti:91,cronometroGara:"0:08.0",cronometro24s:"8.0",falliCasa:4,falliOspiti:4,periodo:"OT",possesso:"CASA"},posizioniIniziali:{palla:{x:50,y:68,portatoreId:"A1"},attaccanti:[{id:"A1",ruolo:"PG",numero:4,x:50,y:68},{id:"A2",ruolo:"SG",numero:11,x:20,y:20},{id:"A3",ruolo:"SF",numero:7,x:80,y:38},{id:"A4",ruolo:"PF",numero:15,x:38,y:40},{id:"A5",ruolo:"C",numero:21,x:62,y:24}],difensori:[{id:"D1",numero:4,x:40,y:50},{id:"D2",numero:11,x:24,y:22},{id:"D3",numero:7,x:62,y:48},{id:"D4",numero:15,x:38,y:24},{id:"D5",numero:21,x:62,y:20}]},tracciatiTattici:[{id:"t1",tipo:"blocco",da:{x:38,y:40},a:{x:34,y:28},label:"Stagger"},{id:"t2",tipo:"taglio",da:{x:20,y:20},a:{x:44,y:52},label:"Ricciolo"},{id:"t3",tipo:"palleggio",da:{x:50,y:68},a:{x:64,y:56},label:"Dribble"}],opzioniOAzioni:{modalita:"sequenza",passiRichiesti:2,scelte:[{id:"doppio-blocco-stagger",titolo:"Doppio blocco (Stagger) per A2",descrizione:"A4 e A5 creano un corridoio per liberare il tiratore."},{id:"taglio-ricciolo",titolo:"Taglio a ricciolo + Hand-off",descrizione:"A2 sfrutta i blocchi e riceve in corsa da A1."},{id:"tiro-forzato-a2",titolo:"Ricezione statica di A2 in angolo",descrizione:"A2 chiede palla fermo con D2 addosso."},{id:"post-basso-a5",titolo:"Palla dentro ad A5 contro 3 lunghi",descrizione:"Forza il gioco interno nel cuore del box."}]},soluzioneCorretta:["doppio-blocco-stagger","taglio-ricciolo"],sequenzaAnimazione:{positiva:[{durationMs:700,descrizione:"A4 scende al gomito e A5 sale: muro doppio per staccare D2!",giocatori:{A4:{x:34,y:36},A5:{x:44,y:44},A1:{x:64,y:56}},palla:{x:64,y:56}},{durationMs:750,descrizione:"A2 taglia a ricciolo tra i due blocchi e riceve il consegnato da A1!",giocatori:{A2:{x:54,y:50},D2:{x:36,y:30}},palla:{x:54,y:50}},{durationMs:650,descrizione:"Arresto e tiro pulito dalla media/arco di A2: canestro della vittoria!",giocatori:{},palla:{x:50,y:11.2},tiroFinale:!0}],negativa:[{durationMs:700,descrizione:"Il box difensivo chiude il centro mentre D2 resta incollato a A2.",giocatori:{D2:{x:22,y:20},D4:{x:46,y:26}},palla:{x:50,y:68}},{durationMs:650,descrizione:"Infrazione di 5 secondi o tiro della disperazione sul ferro!",giocatori:{},palla:{x:42,y:20},tiroFinale:!1}]},spiegazioneTecnica:"Contro una Box-and-One i compagni non marcati a uomo devono diventare blocchi mobili. Uno stagger continuo seguito dal taglio a ricciolo costringe l’unico marcatore a inseguire su due schermi consecutivi."},{id:"reg-01",tipo:"REGOLAMENTO",titolo:"Antisportivo su tripla realizzata",difficolta:"Pro",difesa:"FIBA — Regola 37",sottoTitolo:"A2 segna da 3 punti mentre subisce un fallo antisportivo sul rilascio. Cosa fischi?",contestoGara:{punteggioCasa:74,punteggioOspiti:76,cronometroGara:"0:12.4",cronometro24s:"05",falliCasa:3,falliOspiti:4,periodo:"Q4",possesso:"CASA"},posizioniIniziali:{palla:{x:84,y:22,portatoreId:"A2"},attaccanti:[{id:"A1",ruolo:"PG",numero:4,x:45,y:64},{id:"A2",ruolo:"SG",numero:11,x:84,y:22},{id:"A3",ruolo:"SF",numero:7,x:16,y:26},{id:"A4",ruolo:"PF",numero:15,x:35,y:40},{id:"A5",ruolo:"C",numero:21,x:60,y:26}],difensori:[{id:"D1",numero:4,x:45,y:54},{id:"D2",numero:11,x:80,y:22},{id:"D3",numero:7,x:22,y:28},{id:"D4",numero:15,x:40,y:36},{id:"D5",numero:21,x:56,y:24}]},tracciatiTattici:[{id:"t1",tipo:"passaggio",da:{x:84,y:22},a:{x:50,y:11.2},label:"Canestro valido"}],opzioniOAzioni:{modalita:"combinazione",gruppi:[{id:"tiriLiberi",etichetta:"Tiri Liberi",opzioni:["Nessun tiro libero","1 tiro libero","2 tiri liberi","3 tiri liberi"]},{id:"possesso",etichetta:"Possesso successivo",opzioni:["Rimessa difesa da fondo","Rimessa attacco zona d’attacco","Palla a due"]},{id:"cronometro24s",etichetta:"Cronometro 24s",opzioni:["Reset a 24 secondi","Reset a 14 secondi","Rimane a 05 secondi"]}]},soluzioneCorretta:{tiriLiberi:"1 tiro libero",possesso:"Rimessa attacco zona d’attacco",cronometro24s:"Reset a 14 secondi"},sequenzaAnimazione:{positiva:[{durationMs:650,descrizione:'Tripla valida (+3), 1 tiro libero aggiuntivo e rimessa in attacco con 14"!',giocatori:{A2:{x:50,y:40}},palla:{x:50,y:11.2},tiroFinale:!0}],negativa:[{durationMs:650,descrizione:"Protesta della panchina avversaria e richiamo dal tavolo degli ufficiali!",giocatori:{D2:{x:64,y:30}},palla:{x:50,y:40},tiroFinale:!1}]},spiegazioneTecnica:"Regola FIBA 37.2: se il tiro su azione viene realizzato durante un fallo antisportivo, il canestro è valido e si concede sempre 1 tiro libero aggiuntivo, seguito da una rimessa per l’attacco nella zona d’attacco con 14 secondi sul cronometro."},{id:"reg-02",tipo:"REGOLAMENTO",titolo:"Palla incastrata tra ferro e tabellone",difficolta:"Base",difesa:"FIBA — Regola 12",sottoTitolo:'Dopo un tiro da 3 (con 4" sul cronometro dei 24"), la palla si incastra sul ferro. La freccia favorisce l’attacco.',contestoGara:{punteggioCasa:66,punteggioOspiti:68,cronometroGara:"1:15",cronometro24s:"04",falliCasa:2,falliOspiti:2,periodo:"Q3",possesso:"CASA"},posizioniIniziali:{palla:{x:50,y:13,portatoreId:null},attaccanti:[{id:"A1",ruolo:"PG",numero:4,x:40,y:58},{id:"A2",ruolo:"SG",numero:11,x:76,y:34},{id:"A3",ruolo:"SF",numero:7,x:20,y:32},{id:"A4",ruolo:"PF",numero:15,x:42,y:20},{id:"A5",ruolo:"C",numero:21,x:58,y:20}],difensori:[{id:"D1",numero:4,x:42,y:46},{id:"D2",numero:11,x:70,y:30},{id:"D3",numero:7,x:26,y:28},{id:"D4",numero:15,x:46,y:17},{id:"D5",numero:21,x:54,y:17}]},tracciatiTattici:[],opzioniOAzioni:{modalita:"combinazione",gruppi:[{id:"tiriLiberi",etichetta:"Tiri Liberi",opzioni:["Nessun tiro libero","1 tiro libero","2 tiri liberi"]},{id:"possesso",etichetta:"Possesso successivo",opzioni:["Rimessa attacco (freccia)","Rimessa difesa automatica","Palla a due a metà campo"]},{id:"cronometro24s",etichetta:"Cronometro 24s",opzioni:["Reset a 24 secondi","Reset a 14 secondi","Rimane a 04 secondi"]}]},soluzioneCorretta:{tiriLiberi:"Nessun tiro libero",possesso:"Rimessa attacco (freccia)",cronometro24s:"Reset a 14 secondi"},sequenzaAnimazione:{positiva:[{durationMs:650,descrizione:"Possesso alternato all’attacco e reset a 14 secondi dopo tocco del ferro!",giocatori:{A1:{x:32,y:6}},palla:{x:32,y:6},tiroFinale:!0}],negativa:[{durationMs:650,descrizione:'Errore al tavolo degli ufficiali: il cronometro dei 24" non è stato aggiornato!',giocatori:{},palla:{x:50,y:13},tiroFinale:!1}]},spiegazioneTecnica:"La palla incastrata tra ferro e tabellone genera una situazione di palla a due (possesso alternato). Poiché la palla ha toccato l’anello e la freccia premia l’attacco, l’attacco mantiene il possesso con un nuovo periodo di 14 secondi."},{id:"reg-03",tipo:"REGOLAMENTO",titolo:"Fallo Tecnico alla panchina",difficolta:"Eurolega",difesa:"FIBA — Regola 36",sottoTitolo:"Dopo un canestro subito dalla tua squadra, l’allenatore avversario protesta e prende Tecnico.",contestoGara:{punteggioCasa:80,punteggioOspiti:82,cronometroGara:"0:28.0",cronometro24s:"24",falliCasa:4,falliOspiti:3,periodo:"Q4",possesso:"CASA"},posizioniIniziali:{palla:{x:50,y:6,portatoreId:"A1"},attaccanti:[{id:"A1",ruolo:"PG",numero:4,x:50,y:6},{id:"A2",ruolo:"SG",numero:11,x:76,y:46},{id:"A3",ruolo:"SF",numero:7,x:24,y:46},{id:"A4",ruolo:"PF",numero:15,x:38,y:64},{id:"A5",ruolo:"C",numero:21,x:62,y:64}],difensori:[{id:"D1",numero:4,x:50,y:34},{id:"D2",numero:11,x:70,y:48},{id:"D3",numero:7,x:30,y:48},{id:"D4",numero:15,x:40,y:58},{id:"D5",numero:21,x:60,y:58}]},tracciatiTattici:[],opzioniOAzioni:{modalita:"combinazione",gruppi:[{id:"tiriLiberi",etichetta:"Tiri Liberi",opzioni:["1 tiro libero (chiunque)","2 tiri liberi (capitano)","Nessun tiro libero"]},{id:"possesso",etichetta:"Ripresa del gioco",opzioni:["Rimessa da fondo campo","Rimessa a metà campo","Palla agli avversari"]},{id:"cronometro24s",etichetta:"Cronometro 24s",opzioni:["24 secondi pieni","14 secondi","Rimane invariato"]}]},soluzioneCorretta:{tiriLiberi:"1 tiro libero (chiunque)",possesso:"Rimessa da fondo campo",cronometro24s:"24 secondi pieni"},sequenzaAnimazione:{positiva:[{durationMs:650,descrizione:'1 tiro libero segnato e poi regolare rimessa da fondo campo con 24"!',giocatori:{A2:{x:50,y:40}},palla:{x:50,y:11.2},tiroFinale:!0}],negativa:[{durationMs:650,descrizione:"L’arbitro corregge la posizione della rimessa: il tecnico non dà possesso extra!",giocatori:{},palla:{x:50,y:40},tiroFinale:!1}]},spiegazioneTecnica:"Nel regolamento FIBA il Fallo Tecnico assegna 1 solo tiro libero (tirato da qualsiasi giocatore in campo) e il gioco riprende dal punto in cui era stato interrotto: dopo un canestro subito, quindi, con la normale rimessa da fondo campo e 24 secondi."}],z="lavagnetta_coach_progress_v1",C=[{minScore:0,titolo:"Portaborracce Tattico",badge:"Rookie"},{minScore:300,titolo:"Assistente Lavagnetta",badge:"Assistant"},{minScore:700,titolo:"Capo Allenatore",badge:"Head Coach"},{minScore:1200,titolo:"Hall of Fame",badge:"Legend"}];function w(r){let e=C[0];for(const t of C)r>=t.minScore&&(e=t);return e}function L(){try{if(typeof window<"u"&&window.localStorage){const r=window.localStorage.getItem(z);return r?JSON.parse(r):null}}catch{return null}return null}function q(r){try{typeof window<"u"&&window.localStorage&&window.localStorage.setItem(z,JSON.stringify(r))}catch{}}class T{constructor(e=E){this.levels=e;const t=L();this.state={modeFilter:"ALL",currentLevelId:(t==null?void 0:t.currentLevelId)||e[0].id,score:(t==null?void 0:t.score)||0,streak:(t==null?void 0:t.streak)||0,bestStreak:(t==null?void 0:t.bestStreak)||0,completedIds:Array.isArray(t==null?void 0:t.completedIds)?t.completedIds:[],selectedSequence:[],selectedCombination:{},lastResult:null}}getFilteredLevels(){return this.state.modeFilter==="ALL"?this.levels:this.levels.filter(e=>e.tipo===this.state.modeFilter)}getCurrentLevel(){const e=this.getFilteredLevels();return e.find(o=>o.id===this.state.currentLevelId)||e[0]||this.levels[0]}setModeFilter(e){this.state.modeFilter=e;const t=this.getFilteredLevels();t.length>0&&!t.some(o=>o.id===this.state.currentLevelId)&&(this.state.currentLevelId=t[0].id),this.resetSelection(),this.persist()}selectLevel(e){this.state.currentLevelId=e,this.resetSelection(),this.persist()}nextLevel(){const e=this.getFilteredLevels(),o=(e.findIndex(i=>i.id===this.state.currentLevelId)+1)%e.length;this.state.currentLevelId=e[o].id,this.resetSelection(),this.persist()}resetSelection(){this.state.selectedSequence=[],this.state.selectedCombination={},this.state.lastResult=null}toggleSequenceStep(e){const o=this.getCurrentLevel().opzioniOAzioni.passiRichiesti||2,i=this.state.selectedSequence.indexOf(e);return i!==-1?this.state.selectedSequence.splice(i,1):this.state.selectedSequence.length<o?this.state.selectedSequence.push(e):(this.state.selectedSequence.shift(),this.state.selectedSequence.push(e)),[...this.state.selectedSequence]}setCombinationChoice(e,t){return this.state.selectedCombination[e]=t,{...this.state.selectedCombination}}isReadyToSubmit(){const e=this.getCurrentLevel();return e.opzioniOAzioni.modalita==="sequenza"?this.state.selectedSequence.length===(e.opzioniOAzioni.passiRichiesti||2):e.opzioniOAzioni.modalita==="combinazione"?e.opzioniOAzioni.gruppi.every(t=>!!this.state.selectedCombination[t.id]):!1}submitAnswer(){const e=this.getCurrentLevel();let t=!1;if(e.opzioniOAzioni.modalita==="sequenza"){const l=e.soluzioneCorretta;t=this.state.selectedSequence.length===l.length&&l.every((c,m)=>this.state.selectedSequence[m]===c)}else if(e.opzioniOAzioni.modalita==="combinazione"){const l=e.soluzioneCorretta;t=Object.keys(l).every(c=>this.state.selectedCombination[c]===l[c])}let o=0;if(t){this.state.streak+=1,this.state.streak>this.state.bestStreak&&(this.state.bestStreak=this.state.streak);const l=(this.state.streak-1)*25;o=(e.difficolta==="Eurolega"?200:e.difficolta==="Pro"?150:100)+l,this.state.score+=o,this.state.completedIds.includes(e.id)||this.state.completedIds.push(e.id)}else this.state.streak=0;const i=t?e.tipo==="ATO"?"Canestro sulla sirena! Lettura da manuale.":"Fischio impeccabile! Il tavolo applaude.":e.tipo==="ATO"?"Palla persa! La difesa ti ha letto nel pensiero.":"Fischio sbagliato! Occhio alla protesta dalla panchina.",a=t?e.sequenzaAnimazione.positiva:e.sequenzaAnimazione.negativa,n={corretto:t,feedback:i,puntiGuadagnati:o,animazioneDaEseguire:a,spiegazioneTecnica:e.spiegazioneTecnica,gradoAttuale:w(this.state.score)};return this.state.lastResult=n,this.persist(),n}getSnapshot(){return{...this.state,currentLevel:this.getCurrentLevel(),filteredLevels:this.getFilteredLevels(),rank:w(this.state.score)}}persist(){q({currentLevelId:this.state.currentLevelId,score:this.state.score,streak:this.state.streak,bestStreak:this.state.bestStreak,completedIds:this.state.completedIds})}}const k="lavagnetta_coach_gift_v1",F={coachName:"Coach Marco",teamName:"Virtus Spogliatoio",primaryColor:"#F97316",secondaryColor:"#EE9800",dedica:"Buon compleanno Coach! Ecco la tua lavagnetta ufficiale per vincere ogni partita all’ultimo secondo (e zittire gli arbitri)."};function P(){try{if(typeof window<"u"&&window.localStorage){const r=window.localStorage.getItem(k);return r?JSON.parse(r):null}}catch{return null}return null}function O(r){try{typeof window<"u"&&window.localStorage&&window.localStorage.setItem(k,JSON.stringify(r))}catch{}}function M(r=""){const e=P()||{},t=new URLSearchParams(r),o={};return t.get("coach")&&(o.coachName=t.get("coach")),t.get("team")&&(o.teamName=t.get("team")),t.get("primary")&&(o.primaryColor=t.get("primary")),t.get("secondary")&&(o.secondaryColor=t.get("secondary")),t.get("dedica")&&(o.dedica=t.get("dedica")),{...F,...e,...o}}function R(r){const e={...F,...r};return O(e),e}function D(r,e){const t=new URLSearchParams;return t.set("coach",e.coachName),t.set("team",e.teamName),t.set("primary",e.primaryColor),t.set("secondary",e.secondaryColor),t.set("dedica",e.dedica),`${r}?${t.toString()}`}const v="http://www.w3.org/2000/svg";function h(r,e){return{x:20+r/100*460,y:20+e/100*430}}function I(r,e){const t=e.x-r.x,o=e.y-r.y,i=Math.hypot(t,o);if(i<10)return`M ${r.x} ${r.y} L ${e.x} ${e.y}`;const a=Math.max(4,Math.floor(i/14)),n=t/i,c=-(o/i),m=n;let s=`M ${r.x.toFixed(1)} ${r.y.toFixed(1)}`;for(let d=0;d<a;d++){const p=(d+.5)/a,u=(d+1)/a,g=d%2===0?6:-6,f=r.x+t*p+c*g,x=r.y+o*p+m*g,y=r.x+t*u,b=r.y+o*u;s+=` Q ${f.toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)} ${b.toFixed(1)}`}return s}function B(r,e){const t=e.x-r.x,o=e.y-r.y,i=Math.hypot(t,o)||1,a=t/i,l=-(o/i)*10,c=a*10;return`M ${r.x.toFixed(1)} ${r.y.toFixed(1)} L ${e.x.toFixed(1)} ${e.y.toFixed(1)} M ${(e.x-l).toFixed(1)} ${(e.y-c).toFixed(1)} L ${(e.x+l).toFixed(1)} ${(e.y+c).toFixed(1)}`}class ${constructor(e){this.container=e,this.svg=null,this.playerEls={},this.ballEl=null,this.animFrameId=null,this.currentPositions={},this.currentBall={x:50,y:50}}render(e,t="#F97316",o="#EE9800"){this.stopAnimation(),this.playerEls={};const i=document.createElementNS(v,"svg");i.setAttribute("viewBox","12 12 476 340"),i.setAttribute("class","w-full h-auto block select-none rounded-md overflow-hidden"),i.setAttribute("role","img"),i.setAttribute("aria-label",`Campo da basket FIBA: ${e.titolo}`),i.innerHTML=`
+      <defs>
+        <pattern id="parquetPattern" width="40" height="20" patternUnits="userSpaceOnUse">
+          <rect width="40" height="20" fill="#B87A3D"/>
+          <rect x="0" y="0" width="20" height="10" fill="#C48647" stroke="#9C622B" stroke-width="0.6"/>
+          <rect x="20" y="0" width="20" height="10" fill="#B37437" stroke="#9C622B" stroke-width="0.6"/>
+          <rect x="10" y="10" width="20" height="10" fill="#C08243" stroke="#9C622B" stroke-width="0.6"/>
+          <rect x="-10" y="10" width="20" height="10" fill="#B87A3D" stroke="#9C622B" stroke-width="0.6"/>
+          <rect x="30" y="10" width="20" height="10" fill="#B87A3D" stroke="#9C622B" stroke-width="0.6"/>
+        </pattern>
+        <marker id="arrowSolid" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#F8FAFC"/>
+        </marker>
+        <marker id="arrowPass" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9" fill="none" stroke="${o}" stroke-width="2"/>
+        </marker>
+        <marker id="arrowDribble" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="${t}"/>
+        </marker>
+      </defs>
+
+      \x3C!-- Arena Apron -->
+      <rect x="12" y="12" width="476" height="340" rx="12" fill="#0F172A"/>
+      \x3C!-- Parquet Floor -->
+      <rect x="20" y="20" width="460" height="430" fill="url(#parquetPattern)" stroke="#F8FAFC" stroke-width="2.5"/>
+
+      \x3C!-- Painted 3-Second Key (FIBA: 4.9m x 5.8m) -->
+      <rect x="175" y="20" width="150" height="178" fill="#1E293B" fill-opacity="0.72" stroke="#F8FAFC" stroke-width="2"/>
+      \x3C!-- Free Throw Circle -->
+      <path d="M 195 198 A 55 55 0 0 0 305 198" fill="none" stroke="#F8FAFC" stroke-width="2"/>
+      <path d="M 195 198 A 55 55 0 0 1 305 198" fill="none" stroke="#F8FAFC" stroke-width="1.5" stroke-dasharray="6 6"/>
+      \x3C!-- Elbows (Gomiti) -->
+      <circle cx="175" cy="198" r="2.5" fill="#F8FAFC"/>
+      <circle cx="325" cy="198" r="2.5" fill="#F8FAFC"/>
+
+      \x3C!-- 3-Point Line (FIBA 6.75m arc + corner lines) -->
+      <line x1="47" y1="20" x2="47" y2="112" stroke="#F8FAFC" stroke-width="2"/>
+      <line x1="453" y1="20" x2="453" y2="112" stroke="#F8FAFC" stroke-width="2"/>
+      <path d="M 47 112 A 207 207 0 0 0 453 112" fill="none" stroke="#F8FAFC" stroke-width="2"/>
+
+      \x3C!-- Restricted Area Semi-Circle (Semicerchio di sfondamento) -->
+      <path d="M 212 68 A 38 38 0 0 0 288 68" fill="none" stroke="#F8FAFC" stroke-width="1.8"/>
+
+      \x3C!-- Half-Court Center Circle Arc -->
+      <path d="M 195 450 A 55 55 0 0 1 305 450" fill="none" stroke="#F8FAFC" stroke-width="2"/>
+
+      \x3C!-- Backboard & Hoop -->
+      <line x1="222" y1="54" x2="278" y2="54" stroke="#F8FAFC" stroke-width="3.5"/>
+      <line x1="250" y1="54" x2="250" y2="62" stroke="#94A3B8" stroke-width="2"/>
+      <circle cx="250" cy="68" r="8" fill="none" stroke="${t}" stroke-width="3"/>
+
+      \x3C!-- Tactical Chalkboard Layer -->
+      <g id="tactical-layer" opacity="0.92"></g>
+      \x3C!-- Players Layer -->
+      <g id="players-layer"></g>
+      \x3C!-- Ball Layer -->
+      <g id="ball-layer"></g>
+    `;const a=i.querySelector("#tactical-layer");(e.tracciatiTattici||[]).forEach(s=>{const d=h(s.da.x,s.da.y),p=h(s.a.x,s.a.y),u=document.createElementNS(v,"path");u.setAttribute("fill","none"),u.setAttribute("stroke-linecap","round"),s.tipo==="taglio"?(u.setAttribute("d",`M ${d.x} ${d.y} L ${p.x} ${p.y}`),u.setAttribute("stroke","#F8FAFC"),u.setAttribute("stroke-width","2.4"),u.setAttribute("marker-end","url(#arrowSolid)")):s.tipo==="passaggio"?(u.setAttribute("d",`M ${d.x} ${d.y} L ${p.x} ${p.y}`),u.setAttribute("stroke",o),u.setAttribute("stroke-width","2.2"),u.setAttribute("stroke-dasharray","7 5"),u.setAttribute("marker-end","url(#arrowPass)")):s.tipo==="blocco"?(u.setAttribute("d",B(d,p)),u.setAttribute("stroke","#93CCFF"),u.setAttribute("stroke-width","2.6")):s.tipo==="palleggio"&&(u.setAttribute("d",I(d,p)),u.setAttribute("stroke",t),u.setAttribute("stroke-width","2.4"),u.setAttribute("marker-end","url(#arrowDribble)")),a.appendChild(u)});const n=i.querySelector("#players-layer");this.currentPositions={},e.posizioniIniziali.attaccanti.forEach(s=>{this.currentPositions[s.id]={x:s.x,y:s.y};const d=this._createPlayerToken(s,!0,t);n.appendChild(d),this.playerEls[s.id]=d}),e.posizioniIniziali.difensori.forEach(s=>{this.currentPositions[s.id]={x:s.x,y:s.y};const d=this._createPlayerToken(s,!1,t);n.appendChild(d),this.playerEls[s.id]=d});const l=i.querySelector("#ball-layer");this.currentBall={x:e.posizioniIniziali.palla.x,y:e.posizioniIniziali.palla.y};const c=document.createElementNS(v,"g"),m=h(this.currentBall.x,this.currentBall.y);c.setAttribute("transform",`translate(${m.x}, ${m.y})`),c.innerHTML=`
+      <circle r="8.5" fill="#EA580C" stroke="#1E293B" stroke-width="1.5"/>
+      <path d="M -7 0 Q 0 -4 7 0 M -7 0 Q 0 4 7 0 M 0 -8 L 0 8" fill="none" stroke="#1E293B" stroke-width="1"/>
+    `,l.appendChild(c),this.ballEl=c,this.container.innerHTML="",this.container.appendChild(i),this.svg=i}_createPlayerToken(e,t,o){const i=h(e.x,e.y),a=document.createElementNS(v,"g");return a.setAttribute("transform",`translate(${i.x}, ${i.y})`),a.setAttribute("data-player-id",e.id),t?a.innerHTML=`
+        \x3C!-- Avatar Placeholder Ring (swappable with player photo) -->
+        <circle r="16" fill="#0F172A" stroke="${o}" stroke-width="2.5"/>
+        <circle r="13" fill="none" stroke="#F8FAFC" stroke-width="1" stroke-dasharray="2.5 2"/>
+        <text y="1" text-anchor="middle" dominant-baseline="middle" fill="#F8FAFC" font-family="'Spline Sans Mono', monospace" font-size="11" font-weight="700">${e.numero}</text>
+        <rect x="-11" y="13" width="22" height="11" rx="4" fill="${o}"/>
+        <text x="0" y="19" text-anchor="middle" dominant-baseline="middle" fill="#0F172A" font-family="'Instrument Sans', sans-serif" font-size="8" font-weight="700">${e.ruolo||""}</text>
+      `:a.innerHTML=`
+        <circle r="14" fill="#1E293B" stroke="#94A3B8" stroke-width="2"/>
+        <text y="1" text-anchor="middle" dominant-baseline="middle" fill="#CBD5E1" font-family="'Spline Sans Mono', monospace" font-size="10" font-weight="700">X${e.numero}</text>
+      `,a}stopAnimation(){this.animFrameId&&(cancelAnimationFrame(this.animFrameId),this.animFrameId=null)}async playSequence(e,t){this.stopAnimation();for(let o=0;o<e.length;o++){const i=e[o];t&&t(i,o),await this._animateStep(i)}}_animateStep(e){return new Promise(t=>{const o=e.durationMs||650,i=performance.now(),a={};Object.keys(e.giocatori||{}).forEach(m=>{a[m]={...this.currentPositions[m]||{x:50,y:50}}});const n={...this.currentBall},l=e.palla||n,c=m=>{const s=Math.min(1,(m-i)/o),d=1-Math.pow(1-s,3);Object.keys(e.giocatori||{}).forEach(g=>{const f=a[g],x=e.giocatori[g],y=f.x+(x.x-f.x)*d,b=f.y+(x.y-f.y)*d;this.currentPositions[g]={x:y,y:b};const A=this.playerEls[g];if(A){const S=h(y,b);A.setAttribute("transform",`translate(${S.x.toFixed(2)}, ${S.y.toFixed(2)})`)}});const p=n.x+(l.x-n.x)*d,u=n.y+(l.y-n.y)*d;if(this.currentBall={x:p,y:u},this.ballEl){const g=h(p,u);this.ballEl.setAttribute("transform",`translate(${g.x.toFixed(2)}, ${g.y.toFixed(2)})`)}s<1?this.animFrameId=requestAnimationFrame(c):(this.animFrameId=null,t())};this.animFrameId=requestAnimationFrame(c)})}}function G(r,e="#F97316"){return new Promise(t=>{if(!r){t();return}r.innerHTML=`
+      <div class="relative w-full h-full flex flex-col items-center justify-center bg-surface-dim/95 rounded-md overflow-hidden p-gutter-md">
+        <div class="text-label-sm font-mono uppercase tracking-widest text-secondary mb-gutter-xs">POV TIRATORE • RILASCIO</div>
+        <svg viewBox="0 0 320 240" class="w-full max-w-[300px] h-auto">
+          \x3C!-- Arena Lights -->
+          <circle cx="60" cy="24" r="18" fill="#F8FAFC" fill-opacity="0.06"/>
+          <circle cx="260" cy="24" r="18" fill="#F8FAFC" fill-opacity="0.06"/>
+
+          \x3C!-- Glass Backboard -->
+          <rect x="70" y="28" width="180" height="108" rx="6" fill="#1E293B" fill-opacity="0.6" stroke="#F8FAFC" stroke-width="3"/>
+          \x3C!-- Shooter's Square -->
+          <rect x="128" y="68" width="64" height="48" fill="none" stroke="#F8FAFC" stroke-width="2.5"/>
+
+          \x3C!-- Rim -->
+          <ellipse cx="160" cy="122" rx="34" ry="8" fill="none" stroke="${e}" stroke-width="5"/>
+
+          \x3C!-- Net -->
+          <g id="pov-net" style="transform-box: fill-box; transform-origin: center;">
+            <path d="M 130 124 L 140 166 L 180 166 L 190 124" fill="none" stroke="#E2E8F0" stroke-width="2"/>
+            <path d="M 135 138 L 185 138 M 138 152 L 182 152 M 145 125 L 152 166 M 175 125 L 168 166" stroke="#CBD5E1" stroke-width="1.3"/>
+          </g>
+
+          \x3C!-- Basketball in POV arc -->
+          <g id="pov-ball" style="transform-box: fill-box; transform-origin: center;">
+            <circle cx="160" cy="215" r="34" fill="#EA580C" stroke="#1E293B" stroke-width="2.5"/>
+            <path d="M 128 215 Q 160 198 192 215 M 128 215 Q 160 232 192 215 M 160 181 L 160 249" fill="none" stroke="#1E293B" stroke-width="2"/>
+          </g>
+        </svg>
+        <div id="pov-swish" class="opacity-0 transition-opacity duration-surface-enter mt-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-success-container text-on-success-container font-headline text-title-md">
+          SWISH! SOLO RETE
+        </div>
+      </div>
+    `,r.classList.remove("hidden");const o=r.querySelector("#pov-ball"),i=r.querySelector("#pov-net"),a=r.querySelector("#pov-swish"),n=900,l=performance.now(),c=m=>{const s=Math.min(1,(m-l)/n),d=-115*Math.sin(s*Math.PI*.65)-18*s,p=1.15-.68*s,u=s>.85?1-(s-.85)*4:1;o&&(o.style.transform=`translateY(${d.toFixed(1)}px) scale(${p.toFixed(3)})`,o.style.opacity=Math.max(.2,u).toFixed(2)),s>=.72&&i&&a&&(i.style.transform="scaleY(1.12) scaleX(0.94)",a.classList.remove("opacity-0")),s<1?requestAnimationFrame(c):setTimeout(()=>{r.classList.add("hidden"),t()},700)};requestAnimationFrame(c)})}class N{constructor({rootEl:e,engine:t,giftConfig:o,onGiftSave:i}){this.rootEl=e,this.engine=t,this.giftConfig=o,this.onGiftSave=i,this.courtCtrl=null,this.isAnimating=!1,this.showDedication=!0}mount(){this.applyTeamColors(),this.renderShell(),this.bindEvents(),this.updateView()}applyTeamColors(){const e=document.documentElement;e.style.setProperty("--team-primary",this.giftConfig.primaryColor),e.style.setProperty("--team-secondary",this.giftConfig.secondaryColor)}renderShell(){this.rootEl.innerHTML=`
+      <div class="min-h-screen bg-surface text-on-surface flex flex-col">
+        \x3C!-- Sticky Arena Jumbotron Scoreboard Header -->
+        <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant px-gutter-md py-gutter-sm">
+          <div class="max-w-5xl mx-auto flex flex-col gap-gutter-xs">
+            \x3C!-- Scoreboard Strip -->
+            <div class="grid grid-cols-5 gap-gutter-xs bg-surface-container rounded p-gutter-xs border border-outline-variant text-center items-center">
+              <div>
+                <div class="font-label text-label-sm text-on-surface-variant">CASA</div>
+                <div id="sb-home" class="font-mono text-mono-md text-on-surface tabular-nums">78</div>
+              </div>
+              <div>
+                <div class="font-label text-label-sm text-on-surface-variant">OSP</div>
+                <div id="sb-away" class="font-mono text-mono-md text-on-surface tabular-nums">80</div>
+              </div>
+              <div class="bg-surface-container-lowest rounded-sm py-gutter-xs px-gutter-xs border border-outline-variant">
+                <div id="sb-period" class="font-label text-label-sm text-secondary">Q4</div>
+                <div id="sb-clock" class="font-mono text-mono-md text-on-surface tabular-nums">0:04.2</div>
+              </div>
+              <div>
+                <div class="font-label text-label-sm text-on-surface-variant">24s</div>
+                <div id="sb-24s" class="font-mono text-mono-md text-error tabular-nums">4.2</div>
+              </div>
+              <div>
+                <div class="font-label text-label-sm text-on-surface-variant">FALLI</div>
+                <div id="sb-fouls" class="font-mono text-mono-sm text-on-surface tabular-nums">3-4</div>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        \x3C!-- Main Responsive Arena Grid -->
+        <main class="flex-1 max-w-5xl w-full mx-auto px-gutter-md py-gutter-md flex flex-col gap-gutter-md">
+          \x3C!-- Mode Tabs & Level Strip -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+            <div role="tablist" aria-label="Modalità di gioco" class="grid grid-cols-3 gap-gutter-xs p-gutter-xs rounded bg-surface-container-lowest border border-outline-variant">
+              <button data-mode="ALL" role="tab" class="mode-tab py-gutter-xs px-gutter-sm rounded-sm font-label text-label-sm transition-colors duration-state-change">Tutti</button>
+              <button data-mode="ATO" role="tab" class="mode-tab py-gutter-xs px-gutter-sm rounded-sm font-label text-label-sm transition-colors duration-state-change">Lavagnetta ATO</button>
+              <button data-mode="REGOLAMENTO" role="tab" class="mode-tab py-gutter-xs px-gutter-sm rounded-sm font-label text-label-sm transition-colors duration-state-change">Regolamento</button>
+            </div>
+
+            <div class="flex items-center justify-between sm:justify-end gap-gutter-md">
+              <div class="font-mono text-mono-sm text-secondary tabular-nums">
+                PT: <span id="stat-score">0</span> • SERIE: <span id="stat-streak">0</span>
+              </div>
+              <div id="level-dots" class="flex items-center gap-gutter-xs"></div>
+            </div>
+          </div>
+
+          \x3C!-- 2-Column Desktop / Stacked Mobile Workspace -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-start">
+            \x3C!-- Left/Center: Interactive SVG Half-Court -->
+            <section class="lg:col-span-7 flex flex-col gap-gutter-sm">
+              <div class="relative bg-surface-container-low border border-outline-variant rounded-md p-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm mb-gutter-xs">
+                  <span id="lvl-badge" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-surface-container-highest text-primary font-label text-label-sm"></span>
+                  <span id="lvl-defense" class="font-mono text-mono-sm text-on-surface-variant"></span>
+                </div>
+
+                <div id="court-container" class="relative w-full"></div>
+                <div id="pov-overlay" class="hidden absolute inset-2 z-20 rounded-md"></div>
+
+                \x3C!-- Chalkboard Legend -->
+                <div class="mt-gutter-xs flex flex-wrap items-center justify-between gap-gutter-xs text-body-sm text-on-surface-variant px-gutter-xs">
+                  <div class="flex flex-wrap items-center gap-gutter-sm">
+                    <span class="inline-flex items-center gap-1"><span class="inline-block w-4 h-0.5 bg-on-surface"></span>Taglio</span>
+                    <span class="inline-flex items-center gap-1"><span class="inline-block w-4 h-0.5 border-t-2 border-dashed border-secondary"></span>Passaggio</span>
+                    <span class="inline-flex items-center gap-1"><span class="inline-block w-3 h-0.5 bg-tertiary border-r-2 border-tertiary"></span>Blocco T</span>
+                    <span class="inline-flex items-center gap-1"><span class="inline-block w-4 h-0.5 bg-primary-container"></span>Palleggio</span>
+                  </div>
+                  <span id="anim-caption" class="font-body text-body-sm text-secondary"></span>
+                </div>
+              </div>
+            </section>
+
+            \x3C!-- Right/Bottom: Tactical Cards & Post-Answer Explanation -->
+            <section class="lg:col-span-5 flex flex-col gap-gutter-sm">
+              <div class="bg-surface-container border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+                <div>
+                  <h2 id="lvl-title" class="font-headline text-headline-lg-mobile text-on-surface"></h2>
+                  <p id="lvl-subtitle" class="font-body text-body-md text-on-surface-variant mt-gutter-xs"></p>
+                </div>
+
+                <div id="options-container" class="flex flex-col gap-gutter-sm"></div>
+
+                <div class="flex items-center gap-gutter-sm pt-gutter-xs">
+                  <button id="btn-submit" type="button" disabled class="flex-1 inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-primary-container text-on-primary-container font-label text-label-lg disabled:opacity-40 disabled:pointer-events-none transition-transform active:scale-95" style="background-color: var(--team-primary);">
+                    Conferma Scelta
+                  </button>
+                  <button id="btn-replay" type="button" aria-label="Rivedi animazione" class="hidden inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded bg-surface-container-high text-on-surface border border-outline-variant hover:bg-surface-bright font-label text-label-lg">
+                    Rivedi
+                  </button>
+                </div>
+              </div>
+
+              \x3C!-- Post-Answer Technical Explanation Box -->
+              <article id="result-box" class="hidden bg-surface-container border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+                <header class="flex items-center justify-between gap-gutter-sm">
+                  <h3 id="res-title" class="font-title text-title-md"></h3>
+                  <span id="res-points" class="font-mono text-mono-sm text-secondary"></span>
+                </header>
+                <p id="res-explanation" class="font-body text-body-md text-on-surface-variant"></p>
+                <button id="btn-next" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-secondary-container text-on-secondary-container font-label text-label-lg hover:bg-secondary transition-transform active:scale-95" style="background-color: var(--team-secondary);">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">play_arrow</span>
+                  Prossimo Scenario
+                </button>
+              </article>
+            </section>
+          </div>
+        </main>
+
+        \x3C!-- Gift Personalization Modal -->
+        <dialog id="gift-modal" class="bg-surface-container text-on-surface border border-outline-variant rounded-lg p-gutter-lg w-full max-w-md backdrop:bg-surface-dim/80">
+          <header class="flex items-start justify-between gap-gutter-md mb-gutter-md">
+            <div>
+              <h2 class="font-headline text-headline-lg-mobile text-on-surface">Personalizza Regalo</h2>
+              <p class="font-body text-body-sm text-on-surface-variant mt-gutter-xs">Adatta nome, squadra, colori sociali e dedica.</p>
+            </div>
+            <button id="btn-close-modal" type="button" aria-label="Chiudi" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-surface-container-high text-on-surface">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+            </button>
+          </header>
+          <form id="gift-form" class="flex flex-col gap-gutter-sm">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-on-surface-variant">Nome del Coach</span>
+              <input id="inp-coach" type="text" required class="rounded bg-surface-container-lowest border border-outline-variant text-on-surface px-gutter-sm py-gutter-xs font-body text-body-md"/>
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-on-surface-variant">Nome Squadra</span>
+              <input id="inp-team" type="text" required class="rounded bg-surface-container-lowest border border-outline-variant text-on-surface px-gutter-sm py-gutter-xs font-body text-body-md"/>
+            </label>
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-on-surface-variant">Colore Primario</span>
+                <input id="inp-primary" type="color" class="w-full h-10 rounded bg-surface-container-lowest border border-outline-variant cursor-pointer"/>
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-on-surface-variant">Colore Secondario</span>
+                <input id="inp-secondary" type="color" class="w-full h-10 rounded bg-surface-container-lowest border border-outline-variant cursor-pointer"/>
+              </label>
+            </div>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-on-surface-variant">Dedica iniziale</span>
+              <textarea id="inp-dedica" rows="3" class="rounded bg-surface-container-lowest border border-outline-variant text-on-surface px-gutter-sm py-gutter-xs font-body text-body-md"></textarea>
+            </label>
+            <div class="flex items-center justify-between gap-gutter-sm pt-gutter-sm">
+              <button id="btn-copy-link" type="button" class="px-gutter-md py-gutter-sm rounded bg-surface-container-high text-on-surface font-label text-label-sm border border-outline-variant">Copia Link Regalo</button>
+              <button type="submit" class="px-gutter-lg py-gutter-sm rounded bg-primary-container text-on-primary-container font-label text-label-lg">Salva</button>
+            </div>
+          </form>
+        </dialog>
+      </div>
+    `,this.courtCtrl=new $(this.rootEl.querySelector("#court-container"))}bindEvents(){this.rootEl.querySelectorAll(".mode-tab").forEach(o=>{o.addEventListener("click",()=>{this.isAnimating||(this.engine.setModeFilter(o.dataset.mode),this.updateView())})}),this.rootEl.querySelector("#btn-submit").addEventListener("click",()=>this.handleSubmit()),this.rootEl.querySelector("#btn-next").addEventListener("click",()=>{this.isAnimating||(this.engine.nextLevel(),this.updateView())}),this.rootEl.querySelector("#btn-replay").addEventListener("click",()=>{const o=this.engine.getSnapshot();o.lastResult&&!this.isAnimating&&this.runPlayAnimation(o.currentLevel,o.lastResult)});const e=this.rootEl.querySelector("#gift-modal"),t=this.rootEl.querySelector("#btn-open-gift");t&&t.addEventListener("click",()=>{this.rootEl.querySelector("#inp-coach").value=this.giftConfig.coachName,this.rootEl.querySelector("#inp-team").value=this.giftConfig.teamName,this.rootEl.querySelector("#inp-primary").value=this.giftConfig.primaryColor,this.rootEl.querySelector("#inp-secondary").value=this.giftConfig.secondaryColor,this.rootEl.querySelector("#inp-dedica").value=this.giftConfig.dedica,typeof e.showModal=="function"&&e.showModal()}),this.rootEl.querySelector("#btn-close-modal").addEventListener("click",()=>e.close()),this.rootEl.querySelector("#gift-form").addEventListener("submit",o=>{o.preventDefault();const i={coachName:this.rootEl.querySelector("#inp-coach").value.trim()||"Coach",teamName:this.rootEl.querySelector("#inp-team").value.trim()||"Team",primaryColor:this.rootEl.querySelector("#inp-primary").value,secondaryColor:this.rootEl.querySelector("#inp-secondary").value,dedica:this.rootEl.querySelector("#inp-dedica").value.trim()};this.giftConfig=this.onGiftSave(i),this.applyTeamColors(),this.showDedication=!0,e.close(),this.updateView()}),this.rootEl.querySelector("#btn-copy-link").addEventListener("click",async()=>{const o={coachName:this.rootEl.querySelector("#inp-coach").value.trim(),teamName:this.rootEl.querySelector("#inp-team").value.trim(),primaryColor:this.rootEl.querySelector("#inp-primary").value,secondaryColor:this.rootEl.querySelector("#inp-secondary").value,dedica:this.rootEl.querySelector("#inp-dedica").value.trim()},i=D(window.location.origin+window.location.pathname,o);try{await navigator.clipboard.writeText(i),this.rootEl.querySelector("#btn-copy-link").textContent="Link Copiato!",setTimeout(()=>{this.rootEl.querySelector("#btn-copy-link").textContent="Copia Link Regalo"},1800)}catch{}})}updateView(){const e=this.engine.getSnapshot(),t=e.currentLevel,o=t.contestoGara;this.rootEl.querySelector("#sb-home").textContent=o.punteggioCasa,this.rootEl.querySelector("#sb-away").textContent=o.punteggioOspiti,this.rootEl.querySelector("#sb-period").textContent=o.periodo,this.rootEl.querySelector("#sb-clock").textContent=o.cronometroGara,this.rootEl.querySelector("#sb-24s").textContent=o.cronometro24s,this.rootEl.querySelector("#sb-fouls").textContent=`${o.falliCasa}-${o.falliOspiti}`,this.rootEl.querySelector("#stat-score").textContent=e.score,this.rootEl.querySelector("#stat-streak").textContent=e.streak,this.rootEl.querySelectorAll(".mode-tab").forEach(a=>{const n=a.dataset.mode===e.modeFilter;a.setAttribute("aria-selected",String(n)),a.className=n?"mode-tab py-gutter-xs px-gutter-sm rounded-sm font-label text-label-sm bg-primary-container text-on-primary-container transition-colors duration-state-change":"mode-tab py-gutter-xs px-gutter-sm rounded-sm font-label text-label-sm text-on-surface-variant hover:bg-surface-container-high transition-colors duration-state-change"});const i=this.rootEl.querySelector("#level-dots");i.innerHTML="",e.filteredLevels.forEach((a,n)=>{const l=document.createElement("button");l.type="button",l.title=a.titolo;const c=a.id===t.id,m=e.completedIds.includes(a.id);l.className=`w-6 h-6 rounded-full font-mono text-mono-sm flex items-center justify-center border ${c?"bg-primary-container text-on-primary-container border-primary":m?"bg-success-container text-on-success-container border-success":"bg-surface-container-high text-on-surface-variant border-outline-variant"}`,l.textContent=String(n+1),l.addEventListener("click",()=>{this.isAnimating||(this.engine.selectLevel(a.id),this.updateView())}),i.appendChild(l)}),this.rootEl.querySelector("#lvl-badge").textContent=`${t.tipo} • ${t.difficolta}`,this.rootEl.querySelector("#lvl-defense").textContent=t.difesa,this.rootEl.querySelector("#lvl-title").textContent=t.titolo,this.rootEl.querySelector("#lvl-subtitle").textContent=t.sottoTitolo,this.rootEl.querySelector("#anim-caption").textContent="",this.courtCtrl.render(t,this.giftConfig.primaryColor,this.giftConfig.secondaryColor),this.renderOptions(e),this.renderResultBox(e.lastResult)}renderOptions(e){const t=e.currentLevel,o=this.rootEl.querySelector("#options-container");if(o.innerHTML="",t.opzioniOAzioni.modalita==="sequenza"){const a=document.createElement("div");a.className="font-label text-label-sm text-secondary",a.textContent=`Componi la sequenza esatta (${e.selectedSequence.length}/${t.opzioniOAzioni.passiRichiesti} movimenti):`,o.appendChild(a),t.opzioniOAzioni.scelte.forEach(n=>{const l=e.selectedSequence.indexOf(n.id),c=l!==-1,m=document.createElement("button");m.type="button",m.className=`text-left p-gutter-sm rounded border transition-colors duration-state-change flex items-start justify-between gap-gutter-sm ${c?"bg-surface-container-highest border-primary":"bg-surface-container-low border-outline-variant hover:bg-surface-container-high"}`,m.innerHTML=`
+          <div>
+            <div class="font-label text-label-lg text-on-surface">${n.titolo}</div>
+            <div class="font-body text-body-sm text-on-surface-variant">${n.descrizione}</div>
+          </div>
+          <span class="shrink-0 w-6 h-6 rounded-full flex items-center justify-center font-mono text-mono-sm ${c?"bg-primary-container text-on-primary-container":"bg-surface-container-high text-on-surface-variant"}">${c?l+1:"+"}</span>
+        `,m.addEventListener("click",()=>{this.isAnimating||e.lastResult||(this.engine.toggleSequenceStep(n.id),this.renderOptions(this.engine.getSnapshot()))}),o.appendChild(m)})}else t.opzioniOAzioni.modalita==="combinazione"&&t.opzioniOAzioni.gruppi.forEach(a=>{const n=document.createElement("div");n.className="flex flex-col gap-gutter-xs";const l=document.createElement("div");l.className="font-label text-label-sm text-secondary",l.textContent=a.etichetta,n.appendChild(l);const c=document.createElement("div");c.className="flex flex-wrap gap-gutter-xs",a.opzioni.forEach(m=>{const s=e.selectedCombination[a.id]===m,d=document.createElement("button");d.type="button",d.className=`px-gutter-sm py-gutter-xs rounded font-body text-body-sm border transition-colors duration-state-change ${s?"bg-primary-container text-on-primary-container border-primary font-semibold":"bg-surface-container-low text-on-surface-variant border-outline-variant hover:bg-surface-container-high"}`,d.textContent=m,d.addEventListener("click",()=>{this.isAnimating||e.lastResult||(this.engine.setCombinationChoice(a.id,m),this.renderOptions(this.engine.getSnapshot()))}),c.appendChild(d)}),n.appendChild(c),o.appendChild(n)});const i=this.rootEl.querySelector("#btn-submit");i.disabled=!this.engine.isReadyToSubmit()||!!e.lastResult||this.isAnimating,i.textContent=t.tipo==="ATO"?"Esegui Schema":"Fischia Decisione"}renderResultBox(e){const t=this.rootEl.querySelector("#result-box"),o=this.rootEl.querySelector("#btn-replay");if(!e){t.classList.add("hidden"),o.classList.add("hidden");return}t.classList.remove("hidden"),o.classList.remove("hidden");const i=this.rootEl.querySelector("#res-title");i.textContent=e.feedback,i.className=e.corretto?"font-title text-title-md text-success":"font-title text-title-md text-error",this.rootEl.querySelector("#res-points").textContent=e.corretto?`+${e.puntiGuadagnati} PT`:"0 PT",this.rootEl.querySelector("#res-explanation").textContent=e.spiegazioneTecnica}async handleSubmit(){if(this.isAnimating||!this.engine.isReadyToSubmit())return;const e=this.engine.submitAnswer(),t=this.engine.getSnapshot();this.renderOptions(t),await this.runPlayAnimation(t.currentLevel,e),this.renderResultBox(e),this.rootEl.querySelector("#stat-score").textContent=t.score,this.rootEl.querySelector("#stat-streak").textContent=t.streak}async runPlayAnimation(e,t){this.isAnimating=!0,this.courtCtrl.render(e,this.giftConfig.primaryColor,this.giftConfig.secondaryColor);const o=this.rootEl.querySelector("#anim-caption");await this.courtCtrl.playSequence(t.animazioneDaEseguire,a=>{o.textContent=a.descrizione||""});const i=t.animazioneDaEseguire[t.animazioneDaEseguire.length-1];if(t.corretto&&(i!=null&&i.tiroFinale)){const a=this.rootEl.querySelector("#pov-overlay");await G(a,this.giftConfig.primaryColor)}this.isAnimating=!1}}const H=document.getElementById("app"),j=new T,_=M(window.location.search),V=new N({rootEl:H,engine:j,giftConfig:_,onGiftSave:r=>R(r)});V.mount();</script>
+
+
+</body></html>

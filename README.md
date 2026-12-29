@@ -3,7 +3,7 @@
 Lavagnetta Coach — ATO & Regolamento (web app mobile-first compilata con Vite in un singolo file HTML).
 
 ## GitHub Pages
-Il workflow `.github/workflows/pages.yml` compila automaticamente `dist/gioco.html` e lo pubblica su GitHub Pages (sia come pagina principale `/` che come `/gioco.html`).
+Il file compilato `dist/gioco.html` è copiato come `index.html` nella root del repository per la pubblicazione diretta da GitHub Pages (`Settings → Pages → Deploy from a branch → main / (root)`).
 
 ## Sviluppo locale
 ```bash
